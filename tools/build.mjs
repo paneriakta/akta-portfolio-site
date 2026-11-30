@@ -124,7 +124,7 @@ function baseVars(relDir, extra = {}) {
   const base = extra.rootAbs ? (site.basePath || '') + '/' : '../'.repeat(depth);
   const home = base || './';
   return {
-    base, home, email, linkedin, medium: mediumUrl, mediumUrl, year, resume: site.resume,
+    base, home, email, linkedin, medium: mediumUrl, mediumUrl, year, resume: site.resume, x: site.x || '',
     email_todo: site.email ? '' : ' data-placeholder="email"',
     // The address is never written whole into a page: site.js joins these two parts in the browser.
     email_attrs: ` data-email-user="${esc(email.split('@')[0])}" data-email-domain="${esc(email.split('@')[1] || '')}"`,
