@@ -46,6 +46,14 @@
     var c = document.getElementById('draft-counter');
     if (!c) return;
     var n = document.querySelectorAll('.todo').length;
+    // Draft mode only (?draft=1). Outside it, remove the element so no stray
+    // text reaches screen readers, crawlers or reader mode.
+    if (!document.documentElement.hasAttribute('data-draft')) {
+      if (c.parentNode) c.parentNode.removeChild(c);
+      return;
+    }
+    if (n === 0) { c.textContent = ''; c.hidden = true; return; }
+    c.hidden = false;
     c.textContent = n + (n === 1 ? ' item' : ' items') + ' to update';
   }
   P.countTodos = countTodos;
