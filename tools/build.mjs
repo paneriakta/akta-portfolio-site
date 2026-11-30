@@ -247,9 +247,9 @@ function prevNext(s, base) {
 
 function tilesHome(base) {
   const t = [
-  ['+40%',  'Weekly active usage after the platform rebuild',       'Platform rebuild', 'scrut-automation'],
+  ['+34%',  'Weekly active users within a quarter of the rebuild',  'Platform rebuild', 'scrut-automation'],
   ['5',     'AI features in daily workflows, one review pattern',   'AI at Scrut',      'ai-at-scrut'],
-  ['#1',    'Most used feature: the Task Center I specced',         'Task Center',      'notification-task-center'],
+  ['Every role', 'Lands on the Task Center I specced, as its home screen', 'Task Center', 'notification-task-center'],
   ['$500K', 'New revenue in one quarter from the Workflow Builder', 'Spendflo',         'spendflo'],
 ];
   return t.map(([v, l, src, slug]) => `<a class="tile" href="${base}work/${slug}/"><span class="v">${v}</span><span class="l">${l}</span><span class="s">${src} &rarr;</span></a>`).join('');
