@@ -42,6 +42,17 @@
   document.addEventListener('focusout', hideTip);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
 
+  /* ---- email links: the address is split into two attributes in the HTML so scrapers
+     reading the page source don't find it; it is joined here, in the visitor's browser. ---- */
+  function revealEmails() {
+    document.querySelectorAll('[data-email-user][data-email-domain]').forEach(function (a) {
+      var addr = a.getAttribute('data-email-user') + '@' + a.getAttribute('data-email-domain');
+      a.setAttribute('href', 'mailto:' + addr);
+      if (a.hasAttribute('data-email-show')) a.textContent = addr;
+    });
+  }
+  document.addEventListener('DOMContentLoaded', revealEmails);
+
   function countTodos() {
     var c = document.getElementById('draft-counter');
     if (!c) return;

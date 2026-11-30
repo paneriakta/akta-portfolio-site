@@ -52,6 +52,9 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const noDash = (s) => String(s).replace(/--/g, '- -');
 
 const site = JSON.parse(read(R('data/site.json')));
+/* The email is stored in two parts (emailUser, emailDomain) so the address never appears whole in this
+ * public repo or on the site; scrapers look for name@domain. A plain "email" still works if set. */
+if (!site.email && site.emailUser && site.emailDomain) site.email = `${site.emailUser}@${site.emailDomain}`;
 const studies = JSON.parse(read(R('data/studies.json')));
 const email = site.email || site.emailPlaceholder;
 const linkedin = site.linkedin || site.linkedinPlaceholder;
@@ -123,18 +126,20 @@ function baseVars(relDir, extra = {}) {
   return {
     base, home, email, linkedin, medium: mediumUrl, mediumUrl, year, resume: site.resume,
     email_todo: site.email ? '' : ' data-placeholder="email"',
+    // The address is never written whole into a page: site.js joins these two parts in the browser.
+    email_attrs: ` data-email-user="${esc(email.split('@')[0])}" data-email-domain="${esc(email.split('@')[1] || '')}"`,
     linkedin_todo: site.linkedin ? '' : ' data-placeholder="linkedin"',
     medium_todo: '', lock: ICON_LOCK, arrow: ICON_ARROW, info: ICON_INFO,
     ...extra.vars,
   };
 }
 
-/* "Request password" CTA. It is a mailto link with the subject filled in, so it works with no JavaScript
- * and no form service. When a form service is set, request.js turns it into a button that opens a modal
- * where the visitor only types their email. */
-function requestHtml(study, small = false) {
+/* "Request password" CTA. When a form service is set, request.js turns it into a button that opens a modal
+ * where the visitor only types their email; without JavaScript it links to the contact page. With no form
+ * service it is a mailto link with the subject filled in. */
+function requestHtml(study, small = false, base = '') {
   const subject = 'Password request: ' + study;
-  const href = site.email ? `mailto:${site.email}?subject=${encodeURIComponent(subject)}` : 'mailto:';
+  const href = requestEndpoint() ? `${base}contact/` : site.email ? `mailto:${site.email}?subject=${encodeURIComponent(subject)}` : 'mailto:';
   const open = requestEndpoint() ? ` data-request-open data-study="${esc(study)}" aria-haspopup="dialog"` : '';
   return `<a class="btn btn-ghost${small ? ' btn-sm' : ''}" href="${esc(href)}"${open}${site.email ? '' : ' data-placeholder="email"'}>Request password</a>`;
 }
@@ -173,6 +178,7 @@ const curVars = (cur) => ({
   cur_work: cur === 'work' ? ' aria-current="page"' : '',
   cur_writing: cur === 'writing' ? ' aria-current="page"' : '',
   cur_about: cur === 'about' ? ' aria-current="page"' : '',
+  cur_contact: cur === 'contact' ? ' aria-current="page"' : '',
 });
 
 function pageShell({ relDir, title, description, body, cur, robots = '', scripts = [], rootAbs = false, bodyClass = '', pathForUrl }) {
@@ -298,9 +304,9 @@ function buildPublicPage(srcFile, outRel, extra = {}) {
   const base = baseVars(relDir, { rootAbs }).base;
   const posts = loadPosts();
   const vars = {
-    request: requestHtml('all case studies', true), cards: cardsHtml(base), rows: body.includes('{{rows}}') ? rowsHtml(base, outRel) : '', tiles_home: tilesHome(base),
+    request: requestHtml('all case studies', true, base), cards: cardsHtml(base), rows: body.includes('{{rows}}') ? rowsHtml(base, outRel) : '', tiles_home: tilesHome(base),
     posts_home: posts.slice(0, 3).map(postHtml).join('\n'), posts_list: posts.map(postHtml).join('\n'),
-    verify: fullUrl(studies[0], base), ...extra,
+    verify: fullUrl(studies[0], base), contact_action: esc(requestEndpoint() || ('mailto:' + email)), ...extra,
   };
   let bodyHtml = render(render(body, { ...baseVars(relDir, { rootAbs }), ...vars }), baseVars(relDir, { rootAbs }));
   bodyHtml = publicTokens(bodyHtml, outRel);
@@ -315,7 +321,7 @@ function buildShort(s) {
   const base = baseVars(relDir).base;
   const src = read(R('src/short', s.slug + '.html'));
   const { meta, body } = parsePage(src);
-  const vars = { ...baseVars(relDir), meta: metaHtml(s, rel), prevnext: prevNext(s, base), full: 'full/', request: requestHtml(s.short) };
+  const vars = { ...baseVars(relDir), meta: metaHtml(s, rel), prevnext: prevNext(s, base), full: 'full/', request: requestHtml(s.short, false, base) };
   let b = render(body, vars);
   b = publicTokens(b, rel);
   const html = pageShell({ relDir, title: meta.title, description: meta.description, body: b, cur: 'work', bodyClass: 'short', scripts: ['request.js'], pathForUrl: `work/${s.slug}/` });
@@ -391,7 +397,7 @@ function buildLong(s, password) {
   const shellBody = render(partial('full-shell'), {
     ...baseVars(relDir), slug: s.slug, title_text: esc(s.title), summary: esc(s.summary),
     meta: metaHtml(s, rel), short_url: '../', payload: JSON.stringify(payload),
-    prevnext: prevNext(s, base), request: requestHtml(s.short),
+    prevnext: prevNext(s, base), request: requestHtml(s.short, false, base),
   });
   let b = publicTokens(shellBody, rel);
   const html = pageShell({ relDir, title: `${s.short}: full case study (password protected)`, description: s.summary, body: b, cur: 'work', robots: 'noindex', scripts: ['unlock.js', 'request.js'], pathForUrl: `work/${s.slug}/full/` });
@@ -477,6 +483,7 @@ function main() {
   buildPublicPage(R('src/pages/work.html'), 'work/index.html');
   buildPublicPage(R('src/pages/about.html'), 'about/index.html');
   buildPublicPage(R('src/pages/writing.html'), 'writing/index.html');
+  buildPublicPage(R('src/pages/contact.html'), 'contact/index.html');
   buildPublicPage(R('src/pages/404.html'), '404.html');
   studies.forEach(buildShort);
   if (PUBLIC_ONLY) {
