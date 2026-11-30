@@ -7,23 +7,27 @@
     "summary": "Rebuilt a GRC platform instead of patching it, built the Nucleus design system, and grew design from two people to a team of eight.",
     "role": "Head of Design (2024), promoted to Director of Design (July 2026)",
     "roleShort": "Head of Design, then Director",
-    "team": "Grew from 2 to 8 designers and strategists",
+    "team": "Grew from 2 to 8 designers, across product and marketing design",
     "timeline": "2024 to present",
     "scope": "Platform redesign, Nucleus design system, design team, pod operating model, designers shipping code",
     "chips": [
-      "+40% weekly active usage",
-      "33% faster handoff",
+      "+34% weekly active users",
+      "3 to 2 weeks, design to done",
       "$5M to $10M ARR"
     ],
-    "key": "+40% weekly active usage",
+    "key": "+34% weekly active users",
     "meta": [
       [
         "Role",
         "Head of Design (2024), promoted to Director of Design (July 2026)"
       ],
       [
+        "Reports to",
+        "CTO"
+      ],
+      [
         "Team",
-        "Grew from 2 to 8 designers and strategists"
+        "Grew from 2 to 8 designers, across product and marketing design"
       ],
       [
         "Timeline",
@@ -43,8 +47,8 @@
     "summary": "Led design for three stages of AI in a compliance product: an assistant, AI inside everyday workflows, and agents. Each stage had to be checkable by the user.",
     "role": "Head of Design, then Director of Design",
     "roleShort": "Head of Design, then Director",
-    "team": "2 Designers on AI Features, Partner with AI PM + ML Engg",
-    "timeline": "Jan 2025 → Now",
+    "team": "2 designers on AI features, with an AI PM and ML engineers",
+    "timeline": "January 2025 to present",
     "scope": "Scrut Teammates, five AI features inside workflows, compliance agents, testing AI output",
     "chips": [
       "3 stages of AI",
@@ -59,11 +63,11 @@
       ],
       [
         "Team",
-        "2 Designers on AI Features, Partner with AI PM + ML Engg"
+        "2 designers on AI features, with an AI PM and ML engineers"
       ],
       [
         "Timeline",
-        "January 2025 → Now"
+        "January 2025 → present"
       ],
       [
         "Scope",
@@ -76,18 +80,18 @@
     "n": "03",
     "title": "Notification Center and Task Center: owning a platform feature end to end",
     "short": "Notification Center and Task Center",
-    "summary": "No team owned the problem, so I wrote the spec, designed the system behind it and designed the interface. The Task Center became the most used feature on the platform.",
+    "summary": "No team owned the problem, so I wrote the spec, designed the system behind it and designed the interface. The Task Center became the home screen for every role.",
     "role": "Head of Design, also acting as product manager and system designer",
     "roleShort": "Head of Design, also PM and system designer",
-    "team": "Head of Engineering, customer success managers",
+    "team": "Head of Engineering, an engineering pod, customer success managers",
     "timeline": "Pitch (Jan 2025) → PRD (June 2025) → Phase 1 ship (Dec 2025)",
     "scope": "Phase 1 product spec, notification plan, batching and routing logic, Task Center and Notification Center design, email digests",
     "chips": [
-      "Most used feature on the platform",
+      "Home screen for every role",
       "3 grouping rules",
       "A \"what's next\" view for every role"
     ],
-    "key": "Most used feature on the platform",
+    "key": "Home screen for every role",
     "meta": [
       [
         "Role",
@@ -95,7 +99,7 @@
       ],
       [
         "Worked with",
-        "Head of Engineering, customer success managers"
+        "Head of Engineering, an engineering pod, customer success managers"
       ],
       [
         "Timeline",
