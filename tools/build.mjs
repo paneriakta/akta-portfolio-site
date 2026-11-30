@@ -173,6 +173,7 @@ const curVars = (cur) => ({
   cur_work: cur === 'work' ? ' aria-current="page"' : '',
   cur_writing: cur === 'writing' ? ' aria-current="page"' : '',
   cur_about: cur === 'about' ? ' aria-current="page"' : '',
+  cur_contact: cur === 'contact' ? ' aria-current="page"' : '',
 });
 
 function pageShell({ relDir, title, description, body, cur, robots = '', scripts = [], rootAbs = false, bodyClass = '', pathForUrl }) {
@@ -300,7 +301,7 @@ function buildPublicPage(srcFile, outRel, extra = {}) {
   const vars = {
     request: requestHtml('all case studies', true), cards: cardsHtml(base), rows: body.includes('{{rows}}') ? rowsHtml(base, outRel) : '', tiles_home: tilesHome(base),
     posts_home: posts.slice(0, 3).map(postHtml).join('\n'), posts_list: posts.map(postHtml).join('\n'),
-    verify: fullUrl(studies[0], base), ...extra,
+    verify: fullUrl(studies[0], base), contact_action: esc(requestEndpoint() || ('mailto:' + email)), ...extra,
   };
   let bodyHtml = render(render(body, { ...baseVars(relDir, { rootAbs }), ...vars }), baseVars(relDir, { rootAbs }));
   bodyHtml = publicTokens(bodyHtml, outRel);
@@ -477,6 +478,7 @@ function main() {
   buildPublicPage(R('src/pages/work.html'), 'work/index.html');
   buildPublicPage(R('src/pages/about.html'), 'about/index.html');
   buildPublicPage(R('src/pages/writing.html'), 'writing/index.html');
+  buildPublicPage(R('src/pages/contact.html'), 'contact/index.html');
   buildPublicPage(R('src/pages/404.html'), '404.html');
   studies.forEach(buildShort);
   if (PUBLIC_ONLY) {
