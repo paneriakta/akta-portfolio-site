@@ -1,5 +1,20 @@
 [
   {
+    "title": "We’re Building Faster Than Ever. Are We Still Asking Why?",
+    "url": "https://medium.com/@aktapaneri/were-building-faster-than-ever-are-we-still-asking-why-03f1591be227",
+    "date": "2026-12-01",
+    "readingTime": "3 min read",
+    "excerpt": "Open LinkedIn on any day this year and you will see the same kind of post. Someone built an app over a weekend. Someone shipped 50,000 lines of code in a...",
+    "tags": [
+      "agentic-ai",
+      "ai",
+      "product-development",
+      "product-design",
+      "product"
+    ],
+    "image": "https://cdn-images-1.medium.com/max/1024/1*dlw-XO-QDUyZPYjrEanRRA.jpeg"
+  },
+  {
     "title": "Embrace the Blur",
     "url": "https://medium.com/@aktapaneri/embrace-the-blur-ac6cfa6e4470",
     "date": "2026-11-21",
@@ -127,20 +142,5 @@
       "user-experience"
     ],
     "image": "https://cdn-images-1.medium.com/max/1024/1*TBKW8pVh0a0lEbUTQV1DeQ.png"
-  },
-  {
-    "title": "Finding Your Perfect Fit: Choosing the Right Design Environment",
-    "url": "https://medium.com/@aktapaneri/finding-your-perfect-fit-choosing-the-right-design-environment-3f055db72db6",
-    "date": "2024-02-13",
-    "readingTime": "2 min read",
-    "excerpt": "As a creative professional, I’ve witnessed many exceptionally talented designers who seem like square pegs in round holes within their current professional...",
-    "tags": [
-      "ux-design",
-      "designer",
-      "design",
-      "career-advice",
-      "design-hiring"
-    ],
-    "image": "https://cdn-images-1.medium.com/max/1024/1*8kt6iP4oXWUE8LstuMv3GQ.png"
   }
 ]
