@@ -28,7 +28,8 @@
   --thumb-bg: #0b0c0d;
   --box-2: #131416;
   --tip-bg: #1a1b1d;
-  --btn-hover: #1aa8a8;
+  --btn-hover: #057f7f;
+  --btn-hover-text: #ffffff;
   --backdrop: rgba(4, 5, 6, .66);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, .5);
   --photo-filter: none;
@@ -73,6 +74,7 @@
   --box-2: #eef3f3;
   --tip-bg: #ffffff;
   --btn-hover: #034f4f;
+  --btn-hover-text: #ffffff;
   --backdrop: rgba(22, 32, 40, .35);
   --shadow-lg: 0 8px 24px rgba(22, 32, 40, .12);
   --highlight: none;
