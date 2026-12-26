@@ -26,8 +26,19 @@
     <p class="eyebrow">The study in one picture</p>
     {{figure notif-fig1}}
   </section>
+  <section class="cs-section reveal" aria-labelledby="res-h">
+    <p class="eyebrow">Results</p>
+    <h2 id="res-h">What changed, and how we measured it</h2>
+    <div class="res-wrap"><table class="results"><thead><tr><th scope="col">What changed</th><th scope="col">Result</th><th scope="col">How we measured it</th></tr></thead><tbody><tr><th scope="row">Home screen</th><td class="res-v">For every role</td><td>The Task Center became the landing page for all user types, with no support tickets asking for the old one</td></tr><tr><th scope="row">Missed deadlines</th><td class="res-v">Fewer</td><td>Support tickets about missed deadlines went down, and so did complaints in customer success check-ins</td></tr><tr><th scope="row">Customer success onboarding</th><td class="res-v">Moved into the product</td><td>The customer success team stopped tracking onboarding tasks in spreadsheets</td></tr><tr><th scope="row">Reuse</th><td class="res-v">Email digests and AI agents</td><td>Both shipped faster because the system already existed</td></tr></tbody></table></div>
+    
+  </section>
+  <section class="cs-section reveal" aria-labelledby="diff-h">
+    <p class="eyebrow">Looking back</p>
+    <h2 id="diff-h">What I would do differently</h2>
+    <ul class="lessons"><li><strong>Measure from day one.</strong> Our evidence was support tickets and customer conversations. Tracking muted notifications and time-to-act from the start would have given a before-and-after number.</li><li><strong>Fix module-level inconsistencies first.</strong> The Task Center exposed differences between modules, and some task bugs came straight from them.</li></ul>
+  </section>
 <div class="cta-lock reveal">
-  <div><h3>{{lock}} Read the full case study</h3><p>Password protected. It has the trade-offs in full, the results and how they were measured, and what I would do differently.</p></div>
+  <div><h3>{{lock}} Read the full case study</h3><p>Password protected. It has the full story: every option we weighed, the diagrams behind each decision, and who did what.</p></div>
   <div class="btn-row"><a class="btn btn-primary" href="{{full}}">Open full case study</a>{{request}}</div>
 </div>
 {{prevnext}}

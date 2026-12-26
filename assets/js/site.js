@@ -118,5 +118,30 @@
     countTodos();
   };
 
-  document.addEventListener('DOMContentLoaded', function () { reveal(document); countTodos(); });
+  /* ---- theme: dark or light. The head script sets it before paint; pages built before the
+     switch existed have no head script, so set it here too. ---- */
+  var root = document.documentElement;
+  function storedTheme() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+  if (!root.hasAttribute('data-theme')) {
+    var t0 = storedTheme();
+    if (t0 !== 'light' && t0 !== 'dark') t0 = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    root.setAttribute('data-theme', t0);
+  }
+  function syncToggle() {
+    var light = root.getAttribute('data-theme') === 'light';
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+      b.hidden = false;
+      b.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-theme-toggle]');
+    if (!b) return;
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (err) { /* private mode */ }
+    syncToggle();
+  });
+
+  document.addEventListener('DOMContentLoaded', function () { reveal(document); countTodos(); syncToggle(); });
 })();

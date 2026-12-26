@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uYXKWGbtbqWjiPtdLzzMMLE8Yq3XaCa8IGLayMQqMOY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+xrEIn+Mxdp3CnV7wt3FvUV24QRzR+iXWuCpPmvrTkI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>About | Akta Paneri</title>
 <meta name="description" content="Akta Paneri is Director of Design at Scrut Automation in Bangalore. Developer turned designer with 15+ years of experience.">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Akta Paneri">
 <meta property="og:title" content="About | Akta Paneri">
@@ -25,19 +26,21 @@
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/components.css">
 <link rel="stylesheet" href="../assets/css/case-study.css">
-<script>document.documentElement.classList.add('js');if(/[?&]draft=1/.test(location.search))document.documentElement.setAttribute('data-draft','');</script>
+<script>(function(d){d.classList.add('js');if(/[?&]draft=1/.test(location.search))d.setAttribute('data-draft','');var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);})(document.documentElement);</script>
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="wordmark" href="../" aria-label="Akta Paneri, home"><img class="logo" src="../assets/img/logoap.svg" alt="" width="40" height="24">Akta Paneri</a>
+    <a class="wordmark" href="../" aria-label="Akta Paneri, home"><img class="logo" src="../assets/img/logoap.svg" alt="" width="40" height="24"><span class="wordmark-text">Akta Paneri</span></a>
     <nav class="nav-links" aria-label="Main">
       <a href="../work/">Work</a>
       <a href="../writing/">Writing</a>
       <a href="../about/" aria-current="page">About</a>
-      <a class="btn btn-primary btn-sm" href="../contact/">Get in touch</a>
+      <a href="../life/">Life</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme" hidden><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+      <a class="btn btn-primary btn-sm nav-cta" href="../contact/"><span class="cta-long">Get in touch</span><span class="cta-short">Contact</span></a>
     </nav>
   </div>
 </header>
@@ -49,8 +52,8 @@
 <div class="wrap">
   <div class="about-grid">
     <aside class="about-side">
-      <div class="portrait" role="img" aria-label="Portrait placeholder, 4:5">
-        <img src="../assets/img/portrait.jpg" alt="Akta Paneri" width="800" height="1000" style="width:100%;max-width:340px;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block">
+      <div class="portrait-photo">
+        <img src="../assets/img/portrait.jpg" alt="Portrait of Akta Paneri" width="800" height="1000">
       </div>
       <ul class="facts">
         <li><span>Role</span><span>Director of Design, Scrut Automation</span></li>
@@ -69,18 +72,18 @@
         <p class="lede">I am Director of Design at Scrut Automation, a governance, risk and compliance (GRC) enterprise SaaS platform. I am based in Bangalore.</p>
         <p>I started as a developer and moved into design, and I have more than 15 years of experience across both. I was promoted from Head of Design to Director of Design in July 2026.</p>
         <p>I lead a team of 8 designers across product and marketing design. We work in a product, design and engineering trio, organised as pods with floating product managers. I am building an AI-augmented design practice where designers author production code changes.</p>
-        <p>Before Scrut, I was the founding product designer at Spendflo, taking it from zero to $1M ARR in year one.</p>
+        <p>Before Scrut, I was the founding product designer at Spendflo. I built its first design team and design system while the company grew to $1M ARR in its first year.</p>
       </section>
 
       <section aria-labelledby="career-h">
         <h2 id="career-h">Career</h2>
         <ol class="timeline">
-           <li><span class="dot"></span><div><h3> Randomattic: Front End Developer</h3><p class="when">Jun 2009 → Nov 2012</p><p>Built and developed responsive web experiences, translating visual designs into functional, pixel-perfect interfaces while working across HTML, CSS, JavaScript and frontend technologies.</p></div></li>
-          <li><span class="dot"></span><div><h3>Dvait Studio: Product / Web Designer</h3><p class="when">Dec 2012 → Dec 2019</p><p>Designed 100+ products/websites(Web & Mobile). Hands-on collaboration with engineers.</p></div></li>
-          <li><span class="dot"></span><div><h3>The Geek's Lab: Senior UX designer </h3><p class="when">Jan 2020 → Jan 2022<p><p>Designed data-rich dashboards and scalable interface patterns for enterprise SaaS and data platform clients.</p></div></li>
-          <li><span class="dot"></span><div><h3>Spendflo: Founding Product Designer, then Head of Design.</h3><p class="when">Feb 2022 → Feb 2024</p><p> Product direction, a design team of 3, and the design system. <a href="../work/spendflo/">Read the case study</a>.</p></div></li>
+           <li><span class="dot"></span><div><h3>Randomattic: Front-end Developer</h3><p class="when">Jun 2009 → Nov 2012</p><p>Built and developed responsive web experiences, translating visual designs into functional, pixel-perfect interfaces while working across HTML, CSS, JavaScript and frontend technologies.</p></div></li>
+          <li><span class="dot"></span><div><h3>Dvait Studio: Product / Web Designer</h3><p class="when">Dec 2012 → Dec 2019</p><p>Designed more than 100 web and mobile products and websites, working hands-on with engineers.</p></div></li>
+          <li><span class="dot"></span><div><h3>The Geek's Lab: Senior UX Designer</h3><p class="when">Jan 2020 → Jan 2022</p><p>Designed data-rich dashboards and scalable interface patterns for enterprise SaaS and data platform clients.</p></div></li>
+          <li><span class="dot"></span><div><h3>Spendflo: Founding Product Designer, then Head of Design</h3><p class="when">Feb 2022 → Feb 2024</p><p>Product direction, a design team of 3, and the design system. <a href="../work/spendflo/">Read the case study</a>.</p></div></li>
           <li><span class="dot"></span><div><h3>Scrut Automation: Head of Design</h3><p class="when">Mar 2024 → Jun 2026</p><p>Platform redesign, the Nucleus design system, the Notification and Task Center, and AI design. <a href="../work/scrut-automation/">Read the case study</a>.</p></div></li>
-          <li class="now"><span class="dot"></span><div><h3>Scrut Automation: Director of Design</h3><p class="when">July 2026 → present</p><p>Leading the design team and the AI-augmented practice.</p></div></li>
+          <li class="now"><span class="dot"></span><div><h3>Scrut Automation: Director of Design</h3><p class="when">July 2026 → present</p><p>A seat in leadership meetings and roadmap planning, my own budget for hiring and promotions, and product and marketing design as one function. I lead a team of eight and the AI-augmented practice, where designers ship small production changes.</p></div></li>
         </ol>
       </section>
 
@@ -101,9 +104,24 @@
         </ul>
       </section>
 
+      <section aria-labelledby="rec-h">
+        <h2 id="rec-h">Recognition and community</h2>
+        <ul class="plain-list">
+          <li>First prize, Xiaomi India Theme Contest, for a theme that reached more than 10 million users</li>
+          <li>Part of the group behind a Limca Book of Records title: 51 short films shot and edited in 10 days</li>
+          <li>Guest faculty, School of Accelerated Learning (2021 to 2022)</li>
+          <li><a href="https://newsletter.designup.io/p/dupvolunteers" target="_blank" rel="noopener">Volunteer with DesignUp</a>, Bangalore</li>
+        </ul>
+      </section>
+
       <section aria-labelledby="out-h">
         <h2 id="out-h">Outside work</h2>
-        <p>I describe myself as a UX Engineer, painter, filmmaker and super biker. I paint in gouache, and I <a href="https://newsletter.designup.io/p/dupvolunteers" target="_blank" rel="noopener">volunteer with DesignUp</a>.</p>
+        <figure class="about-photo">
+          <img src="../assets/img/life/rome-colosseum-1600.jpg" srcset="../assets/img/life/rome-colosseum-960.jpg 960w, ../assets/img/life/rome-colosseum-1600.jpg 1600w" sizes="(min-width: 900px) 680px, 100vw" alt="Akta at the railing inside the Colosseum in Rome, looking across the arena" width="1600" height="901" loading="lazy">
+          <figcaption>Inside the Colosseum, Rome.</figcaption>
+        </figure>
+        <p>Outside work I paint in gouache, ride, travel with a camera, and make short films. In 2006 I co-founded First Time Film Makers, a non-profit that helps new filmmakers make their first short films.</p>
+        <p><a class="link-arrow" href="../life/">Painting, riding, travel and film <span aria-hidden="true">&rarr;</span></a></p>
       </section>
 
       <section aria-labelledby="contact-h">

@@ -179,6 +179,7 @@ const curVars = (cur) => ({
   cur_writing: cur === 'writing' ? ' aria-current="page"' : '',
   cur_about: cur === 'about' ? ' aria-current="page"' : '',
   cur_contact: cur === 'contact' ? ' aria-current="page"' : '',
+  cur_life: cur === 'life' ? ' aria-current="page"' : '',
 });
 
 function pageShell({ relDir, title, description, body, cur, robots = '', scripts = [], rootAbs = false, bodyClass = '', pathForUrl }) {
@@ -254,8 +255,8 @@ function prevNext(s, base) {
 function tilesHome(base) {
   const t = [
   ['+34%',  'Weekly active users within a quarter of the rebuild',  'Platform rebuild', 'scrut-automation'],
-  ['5',     'AI features in daily workflows, one review pattern',   'AI at Scrut',      'ai-at-scrut'],
-  ['Every role', 'Lands on the Task Center I specced, as its home screen', 'Task Center', 'notification-task-center'],
+  ['2 to 8', 'Designers: the Scrut design team I built, product and marketing', 'Team building', 'scrut-automation'],
+  ['4 in 5', 'Accounts using at least one AI feature I designed (Oct 2025)', 'AI at Scrut', 'ai-at-scrut'],
   ['$500K', 'New revenue in one quarter from the Workflow Builder', 'Spendflo',         'spendflo'],
 ];
   return t.map(([v, l, src, slug]) => `<a class="tile" href="${base}work/${slug}/"><span class="v">${v}</span><span class="l">${l}</span><span class="s">${src} &rarr;</span></a>`).join('');
@@ -288,6 +289,19 @@ function postHtml(p) {
 </a>`;
 }
 
+/* ---------- Life page galleries (data/life.json) ---------- */
+function lifeGallery(section, base) {
+  let photos = [];
+  try { photos = JSON.parse(read(R('data/life.json'))).photos || []; } catch { /* none */ }
+  const list = photos.filter((p) => p.section === section && exists(R('assets/img/life', p.file)));
+  if (!list.length) return '';
+  return `<div class="gallery g-${list.length > 2 ? 'many' : list.length}">` + list.map((p) => {
+    const src = `${base}assets/img/life/${esc(p.file)}`;
+    const small = p.small && exists(R('assets/img/life', p.small)) ? `${base}assets/img/life/${esc(p.small)}` : src;
+    return `<figure class="photo reveal"><img src="${small}" srcset="${small} 960w, ${src} ${p.w || 1600}w" sizes="(min-width: 900px) 760px, 100vw" alt="${esc(p.alt || p.caption || '')}" width="${p.w || 1600}" height="${p.h || 1000}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`;
+  }).join('') + '</div>';
+}
+
 /* ---------- page front matter ---------- */
 function parsePage(src) {
   const m = src.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
@@ -305,7 +319,8 @@ function buildPublicPage(srcFile, outRel, extra = {}) {
   const posts = loadPosts();
   const vars = {
     request: requestHtml('all case studies', true, base), cards: cardsHtml(base), rows: body.includes('{{rows}}') ? rowsHtml(base, outRel) : '', tiles_home: tilesHome(base),
-    posts_home: posts.slice(0, 3).map(postHtml).join('\n'), posts_list: posts.map(postHtml).join('\n'),
+    posts_home: posts.slice(0, 2).map(postHtml).join('\n'), posts_list: posts.map(postHtml).join('\n'),
+    gallery_painting: lifeGallery('painting', base), gallery_riding: lifeGallery('riding', base), gallery_travel: lifeGallery('travel', base), gallery_film: lifeGallery('film', base),
     verify: fullUrl(studies[0], base), contact_action: esc(requestEndpoint() || ('mailto:' + email)), ...extra,
   };
   let bodyHtml = render(render(body, { ...baseVars(relDir, { rootAbs }), ...vars }), baseVars(relDir, { rootAbs }));
@@ -405,6 +420,28 @@ function buildLong(s, password) {
   return { bytes: plain.length };
 }
 
+/* Re-wrap an already encrypted long form in the current page shell (nav, head, styles) without the
+ * private sources or the password: the encrypted payload is copied over from the built page unchanged.
+ * Used by --public-only so the long forms pick up shell changes too. */
+function rewrapLong(s) {
+  const rel = `work/${s.slug}/full/index.html`;
+  if (!exists(R(rel))) return false;
+  const m = read(R(rel)).match(/<script type="application\/json" id="payload">([\s\S]*?)<\/script>/);
+  if (!m) return false;
+  const payload = JSON.parse(m[1]);
+  if (!payload || payload.v !== 1 || !payload.ct) return false;
+  const relDir = `work/${s.slug}/full`;
+  const base = baseVars(relDir).base;
+  const shellBody = render(partial('full-shell'), {
+    ...baseVars(relDir), slug: s.slug, title_text: esc(s.title), summary: esc(s.summary),
+    meta: metaHtml(s, rel), short_url: '../', payload: JSON.stringify(payload),
+    prevnext: prevNext(s, base), request: requestHtml(s.short, false, base),
+  });
+  const b = publicTokens(shellBody, rel);
+  write(R(rel), pageShell({ relDir, title: `${s.short}: full case study (password protected)`, description: s.summary, body: b, cur: 'work', robots: 'noindex', scripts: ['unlock.js', 'request.js'], pathForUrl: `work/${s.slug}/full/` }));
+  return true;
+}
+
 /* ---------- TODO.md ---------- */
 function writeTodo(pw) {
   const pwNote = pw === PLACEHOLDER_PW ? 'The long forms are encrypted with the PLACEHOLDER password, which is printed in the public build script, so they are NOT protected yet. Do not publish in this state.' : 'A custom password is set.';
@@ -483,12 +520,14 @@ function main() {
   buildPublicPage(R('src/pages/work.html'), 'work/index.html');
   buildPublicPage(R('src/pages/about.html'), 'about/index.html');
   buildPublicPage(R('src/pages/writing.html'), 'writing/index.html');
+  buildPublicPage(R('src/pages/life.html'), 'life/index.html');
   buildPublicPage(R('src/pages/contact.html'), 'contact/index.html');
   buildPublicPage(R('src/pages/404.html'), '404.html');
   studies.forEach(buildShort);
   if (PUBLIC_ONLY) {
+    const n = studies.filter(rewrapLong).length;
     writeSeo();
-    console.log('Built public pages (--public-only). Encrypted long forms and private/TODO.md left untouched.');
+    console.log(`Built public pages (--public-only). Re-wrapped ${n} encrypted long forms in the current shell; their encrypted content and private/TODO.md are untouched.`);
     return;
   }
   if (!exists(R('private/long'))) { console.error('private/long/ is missing. Use --public-only if you only want the public pages.'); process.exit(1); }

@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uYXKWGbtbqWjiPtdLzzMMLE8Yq3XaCa8IGLayMQqMOY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+xrEIn+Mxdp3CnV7wt3FvUV24QRzR+iXWuCpPmvrTkI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Akta Paneri | Director of Design</title>
 <meta name="description" content="Akta Paneri is Director of Design at Scrut Automation, Bangalore. Four case studies on design leadership, AI, platform systems and building a team from zero.">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Akta Paneri">
 <meta property="og:title" content="Akta Paneri | Director of Design">
@@ -25,54 +26,64 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
 <link rel="stylesheet" href="assets/css/case-study.css">
-<script>document.documentElement.classList.add('js');if(/[?&]draft=1/.test(location.search))document.documentElement.setAttribute('data-draft','');</script>
+<script>(function(d){d.classList.add('js');if(/[?&]draft=1/.test(location.search))d.setAttribute('data-draft','');var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);})(document.documentElement);</script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="wordmark" href="./" aria-label="Akta Paneri, home"><img class="logo" src="assets/img/logoap.svg" alt="" width="40" height="24">Akta Paneri</a>
+    <a class="wordmark" href="./" aria-label="Akta Paneri, home"><img class="logo" src="assets/img/logoap.svg" alt="" width="40" height="24"><span class="wordmark-text">Akta Paneri</span></a>
     <nav class="nav-links" aria-label="Main">
       <a href="work/">Work</a>
       <a href="writing/">Writing</a>
       <a href="about/">About</a>
-      <a class="btn btn-primary btn-sm" href="contact/">Get in touch</a>
+      <a href="life/">Life</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme" hidden><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+      <a class="btn btn-primary btn-sm nav-cta" href="contact/"><span class="cta-long">Get in touch</span><span class="cta-short">Contact</span></a>
     </nav>
   </div>
 </header>
 <main id="main">
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Director of Design</p>
-    <h1>I build design into a leadership function.</h1>
-    <p class="sub">I lead a team of eight designers across product and marketing design at Scrut Automation, a governance, risk and compliance platform. The team works as a partner to product and engineering leadership, and its designers ship small production code changes themselves.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="work/">View work</a>
-      <a class="btn btn-ghost" href="about/">About</a>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Director of Design</p>
+      <h1>I build design into a leadership function.</h1>
+      <p class="sub">I lead a team of eight designers across product and marketing design at Scrut Automation, a governance, risk and compliance platform. The team works as a partner to product and engineering leadership, and its designers ship small production code changes themselves.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="work/">View work</a>
+        <a class="btn btn-ghost" href="contact/">Get in touch</a>
+      </div>
     </div>
+    <ul class="hero-facts reveal" aria-label="At a glance">
+      <li><span class="k">15+ years</span><span>Developer first, then designer, now design leader</span></li>
+      <li><span class="k">2 teams</span><span>Built from scratch: 0 to 3 at Spendflo, 2 to 8 at Scrut</span></li>
+      <li><span class="k">Leadership seat</span><span>My own hiring and promotion budget, and a say in roadmap decisions</span></li>
+      <li><span class="k">Off the clock</span><span>Gouache painter, filmmaker, rider. <a href="life/">See more</a></span></li>
+    </ul>
   </div>
 </section>
 
 <section class="wrap" aria-labelledby="numbers-h" style="padding-bottom:24px">
   <h2 id="numbers-h" class="sr-only">Headline numbers</h2>
-  <div class="tiles t4 reveal"><a class="tile" href="work/scrut-automation/"><span class="v">+34%</span><span class="l">Weekly active users within a quarter of the rebuild</span><span class="s">Platform rebuild &rarr;</span></a><a class="tile" href="work/ai-at-scrut/"><span class="v">5</span><span class="l">AI features in daily workflows, one review pattern</span><span class="s">AI at Scrut &rarr;</span></a><a class="tile" href="work/notification-task-center/"><span class="v">Every role</span><span class="l">Lands on the Task Center I specced, as its home screen</span><span class="s">Task Center &rarr;</span></a><a class="tile" href="work/spendflo/"><span class="v">$500K</span><span class="l">New revenue in one quarter from the Workflow Builder</span><span class="s">Spendflo &rarr;</span></a></div>
+  <div class="tiles t4 reveal"><a class="tile" href="work/scrut-automation/"><span class="v">+34%</span><span class="l">Weekly active users within a quarter of the rebuild</span><span class="s">Platform rebuild &rarr;</span></a><a class="tile" href="work/scrut-automation/"><span class="v">2 to 8</span><span class="l">Designers: the Scrut design team I built, product and marketing</span><span class="s">Team building &rarr;</span></a><a class="tile" href="work/ai-at-scrut/"><span class="v">4 in 5</span><span class="l">Accounts using at least one AI feature I designed (Oct 2025)</span><span class="s">AI at Scrut &rarr;</span></a><a class="tile" href="work/spendflo/"><span class="v">$500K</span><span class="l">New revenue in one quarter from the Workflow Builder</span><span class="s">Spendflo &rarr;</span></a></div>
 </section>
 
 <section class="section" id="work">
   <div class="wrap">
     <div class="section-head">
-      <div><p class="eyebrow">Selected work</p><h2>Four case studies</h2><p>Each has a short form you can read in about 90 seconds, and a full study behind a password.</p></div>
+      <div><p class="eyebrow">Selected work</p><h2>Four case studies</h2><p>Each short form takes about 90 seconds and carries its results and one lesson. The full study, with the detail behind each number, is behind a password.</p></div>
       <a class="link-arrow" href="work/">All work <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="cards">
 
 <article class="card reveal">
   <div class="card-thumb"><svg viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="t1t"><title id="t1t">Abstract: scattered boxes on the left resolve into an aligned grid on the right</title>
-<defs><pattern id="dots1" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="rgba(255,255,255,.14)"/></pattern></defs>
+<defs><pattern id="dots1" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="currentColor" fill-opacity=".14"/></pattern></defs>
 <rect width="640" height="280" fill="url(#dots1)" opacity=".7"/>
 <g class="d-line" fill="none"><rect x="40" y="52" width="74" height="46" rx="5" transform="rotate(-4 77 75)"/><rect x="132" y="84" width="58" height="62" rx="5" transform="rotate(5 160 115)"/><rect x="62" y="130" width="92" height="40" rx="5" transform="rotate(-2 108 150)"/><rect x="170" y="164" width="64" height="44" rx="5" transform="rotate(7 202 186)"/><rect x="44" y="198" width="70" height="38" rx="5" transform="rotate(3 79 217)"/></g>
-<path d="M258 140h72" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-dasharray="3 4"/><path d="M324 134l8 6-8 6" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.2"/>
+<path d="M258 140h72" stroke="currentColor" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="3 4"/><path d="M324 134l8 6-8 6" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.2"/>
 <g><rect x="368" y="48" width="104" height="52" rx="5" class="d-box"/><rect x="484" y="48" width="48" height="52" rx="5" class="d-box"/><rect x="544" y="48" width="64" height="52" rx="5" class="d-acc"/><rect x="368" y="112" width="64" height="52" rx="5" class="d-box"/><rect x="444" y="112" width="164" height="52" rx="5" class="d-box"/><rect x="368" y="176" width="104" height="52" rx="5" class="d-box"/><rect x="484" y="176" width="124" height="52" rx="5" class="d-box"/></g>
 </svg>
 </div>
@@ -90,11 +101,11 @@
 
 <article class="card reveal">
   <div class="card-thumb"><svg viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="t2t"><title id="t2t">Abstract: three rising steps, each with a check mark</title>
-<defs><pattern id="dots2" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="rgba(255,255,255,.14)"/></pattern></defs>
+<defs><pattern id="dots2" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="currentColor" fill-opacity=".14"/></pattern></defs>
 <rect width="640" height="280" fill="url(#dots2)" opacity=".7"/>
 <g><rect x="70" y="170" width="150" height="70" rx="6" class="d-box"/><rect x="245" y="124" width="150" height="116" rx="6" class="d-box"/><rect x="420" y="78" width="150" height="162" rx="6" class="d-acc"/></g>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M130 205l9 9 17-19" stroke="rgba(255,255,255,.55)"/><path d="M305 182l9 9 17-19" stroke="rgba(255,255,255,.55)"/><path d="M480 130l9 9 17-19" stroke="#dc6a6a"/></g>
-<g fill="rgba(255,255,255,.16)"><rect x="90" y="222" width="80" height="5" rx="2.5"/><rect x="265" y="222" width="100" height="5" rx="2.5"/><rect x="440" y="222" width="110" height="5" rx="2.5"/><rect x="440" y="204" width="70" height="5" rx="2.5"/></g>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="M130 205l9 9 17-19" stroke="currentColor" stroke-opacity=".55"/><path d="M305 182l9 9 17-19" stroke="currentColor" stroke-opacity=".55"/><path d="M480 130l9 9 17-19" stroke="#dc6a6a"/></g>
+<g fill="currentColor" fill-opacity=".16"><rect x="90" y="222" width="80" height="5" rx="2.5"/><rect x="265" y="222" width="100" height="5" rx="2.5"/><rect x="440" y="222" width="110" height="5" rx="2.5"/><rect x="440" y="204" width="70" height="5" rx="2.5"/></g>
 </svg>
 </div>
   <div class="card-body">
@@ -111,12 +122,12 @@
 
 <article class="card reveal">
   <div class="card-thumb"><svg viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="t3t"><title id="t3t">Abstract: many small dots converge into one rounded panel</title>
-<defs><pattern id="dots3" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="rgba(255,255,255,.14)"/></pattern></defs>
+<defs><pattern id="dots3" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="currentColor" fill-opacity=".14"/></pattern></defs>
 <rect width="640" height="280" fill="url(#dots3)" opacity=".7"/>
-<g stroke="rgba(255,255,255,.18)" stroke-width="1" fill="none"><path d="M70 50C230 50 280 140 400 140"/><path d="M70 100C210 100 290 140 400 140"/><path d="M70 150C200 150 300 140 400 140"/><path d="M70 200C210 200 290 140 400 140"/><path d="M70 250C230 250 280 140 400 140"/></g>
-<g fill="rgba(255,255,255,.3)"><circle cx="62" cy="50" r="5"/><circle cx="62" cy="100" r="5"/><circle cx="62" cy="150" r="5"/><circle cx="62" cy="200" r="5"/><circle cx="62" cy="250" r="5"/></g>
+<g stroke="currentColor" stroke-opacity=".18" stroke-width="1" fill="none"><path d="M70 50C230 50 280 140 400 140"/><path d="M70 100C210 100 290 140 400 140"/><path d="M70 150C200 150 300 140 400 140"/><path d="M70 200C210 200 290 140 400 140"/><path d="M70 250C230 250 280 140 400 140"/></g>
+<g fill="currentColor" fill-opacity=".3"><circle cx="62" cy="50" r="5"/><circle cx="62" cy="100" r="5"/><circle cx="62" cy="150" r="5"/><circle cx="62" cy="200" r="5"/><circle cx="62" cy="250" r="5"/></g>
 <rect x="400" y="86" width="170" height="108" rx="8" class="d-acc"/>
-<g fill="rgba(255,255,255,.2)"><rect x="420" y="108" width="90" height="6" rx="3"/><rect x="420" y="128" width="130" height="6" rx="3"/><rect x="420" y="148" width="110" height="6" rx="3"/><rect x="420" y="168" width="60" height="6" rx="3"/></g>
+<g fill="currentColor" fill-opacity=".2"><rect x="420" y="108" width="90" height="6" rx="3"/><rect x="420" y="128" width="130" height="6" rx="3"/><rect x="420" y="148" width="110" height="6" rx="3"/><rect x="420" y="168" width="60" height="6" rx="3"/></g>
 </svg>
 </div>
   <div class="card-body">
@@ -133,13 +144,13 @@
 
 <article class="card reveal">
   <div class="card-thumb"><svg viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="t4t"><title id="t4t">Abstract: one small table grows into four connected panels</title>
-<defs><pattern id="dots4" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="rgba(255,255,255,.14)"/></pattern></defs>
+<defs><pattern id="dots4" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="currentColor" fill-opacity=".14"/></pattern></defs>
 <rect width="640" height="280" fill="url(#dots4)" opacity=".7"/>
 <g><rect x="48" y="104" width="96" height="72" rx="5" class="d-box"/></g>
-<g fill="rgba(255,255,255,.18)"><rect x="60" y="120" width="72" height="5" rx="2.5"/><rect x="60" y="136" width="72" height="5" rx="2.5"/><rect x="60" y="152" width="72" height="5" rx="2.5"/></g>
-<path d="M150 140h60" stroke="rgba(255,255,255,.3)" stroke-width="1.2" stroke-dasharray="3 4"/>
+<g fill="currentColor" fill-opacity=".18"><rect x="60" y="120" width="72" height="5" rx="2.5"/><rect x="60" y="136" width="72" height="5" rx="2.5"/><rect x="60" y="152" width="72" height="5" rx="2.5"/></g>
+<path d="M150 140h60" stroke="currentColor" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="3 4"/>
 <g><rect x="232" y="48" width="170" height="80" rx="5" class="d-box"/><rect x="418" y="48" width="170" height="80" rx="5" class="d-box"/><rect x="232" y="146" width="170" height="80" rx="5" class="d-box"/><rect x="418" y="146" width="170" height="80" rx="5" class="d-acc"/></g>
-<g fill="rgba(255,255,255,.16)"><rect x="248" y="68" width="60" height="5" rx="2.5"/><rect x="248" y="86" width="120" height="30" rx="3"/><rect x="434" y="68" width="60" height="5" rx="2.5"/><rect x="434" y="86" width="120" height="30" rx="3"/><rect x="248" y="166" width="60" height="5" rx="2.5"/><rect x="248" y="184" width="120" height="30" rx="3"/><rect x="434" y="166" width="60" height="5" rx="2.5"/><rect x="434" y="184" width="120" height="30" rx="3"/></g>
+<g fill="currentColor" fill-opacity=".16"><rect x="248" y="68" width="60" height="5" rx="2.5"/><rect x="248" y="86" width="120" height="30" rx="3"/><rect x="434" y="68" width="60" height="5" rx="2.5"/><rect x="434" y="86" width="120" height="30" rx="3"/><rect x="248" y="166" width="60" height="5" rx="2.5"/><rect x="248" y="184" width="120" height="30" rx="3"/><rect x="434" y="166" width="60" height="5" rx="2.5"/><rect x="434" y="184" width="120" height="30" rx="3"/></g>
 </svg>
 </div>
   <div class="card-body">
@@ -161,10 +172,41 @@
   <div class="wrap">
     <div class="section-head"><div><p class="eyebrow">How I lead</p><h2>Three habits that run through the work</h2></div></div>
     <div class="lead-grid">
-      <div class="lead reveal"><p class="eyebrow">01</p><h3>Decisions shown with their trade-offs</h3><p>When leadership was split on patching or rebuilding, I did not argue it on looks. I prototyped both options and put them side by side, with what each one would cost.</p></div>
-      <div class="lead reveal"><p class="eyebrow">02</p><h3>Systems as well as screens</h3><p>The Nucleus design system, the shared system behind the Task Center, and the thresholds that decide when an AI agent speaks up. Much of the work has no screen of its own.</p></div>
-      <div class="lead reveal"><p class="eyebrow">03</p><h3>Designers who ship code</h3><p>I set up Claude Code with the Figma MCP integration so a designer can go from a Figma component to a small production change without switching context.</p></div>
+      <div class="lead reveal"><p class="eyebrow">01</p><h3>Decisions shown with their trade-offs</h3><p>When leadership was split on patching or rebuilding the Scrut platform, I did not argue it on looks. I prototyped both options side by side, with what each would cost. Leadership funded the rebuild.</p><p class="lead-result">Result: +34% weekly active users within a quarter, and more than half of the at-risk accounts stayed.</p></div>
+      <div class="lead reveal"><p class="eyebrow">02</p><h3>Systems as well as screens</h3><p>The Nucleus design system, the shared system behind the Task Center, and the thresholds that decide when an AI agent speaks up. Much of the work has no screen of its own.</p><p class="lead-result">Result: email digests and the AI agents shipped faster because the notification system already existed.</p></div>
+      <div class="lead reveal"><p class="eyebrow">03</p><h3>Designers who ship code</h3><p>I set up Claude Code with the Figma MCP integration so a designer can go from a Figma component to a small production change, with engineering still reviewing every pull request.</p><p class="lead-result">Result: one engineer freed up every sprint for feature work.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="voices-h">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">In their words</p><h2 id="voices-h">People I have worked with</h2></div></div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <blockquote><p>Her ability to fearlessly challenge product managers on the need for certain features, maintain consistency in design elements and think user first is an asset to any team she works with.</p></blockquote>
+        <figcaption><strong>Yash Kothari</strong><span>Product manager, worked with Akta at Spendflo</span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote><p>Every interaction with Akta has always been an inspiring one for me! &hellip; She's the best mentor, and manager I have got till date.</p></blockquote>
+        <figcaption><strong>Krithika Kalahasthi</strong><span>Product designer, reported to Akta at Spendflo</span></figcaption>
+      </figure>
+    </div>
+    <p class="quotes-note">From recommendations on <a href="https://www.linkedin.com/in/aktapaneri/">LinkedIn</a>.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="life-h">
+  <div class="wrap">
+    <a class="life-band reveal" href="life/">
+      <img src="assets/img/life/rome-colosseum-960.jpg" alt="Akta at the railing inside the Colosseum in Rome, looking across the arena" width="960" height="540" loading="lazy">
+      <div>
+        <p class="eyebrow">Off the clock</p>
+        <h2 id="life-h">Painting, riding, travel and film</h2>
+        <p>The same habits show up outside work: noticing, framing, and finishing what I start. Gouache paintings, rides, trips, and the short films I have made since 2006.</p>
+        <span class="link-arrow">See the page <span aria-hidden="true">&rarr;</span></span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -187,20 +229,14 @@
   <div class="tags"><span class="tag">leadership</span><span class="tag">ux-design</span><span class="tag">design-process</span><span class="tag">ai</span><span class="tag">product-design</span><span class="tag">4 min read</span></div></div>
   <span class="arrow" aria-hidden="true">&nearr;</span>
 </a>
-<a class="post reveal" href="https://medium.com/@aktapaneri/when-empathy-backfires-the-secret-pain-of-being-a-designer-who-cares-too-much-54c977912aa0" target="_blank" rel="noopener noreferrer" data-post data-tags="empathy|product-design|self-help|ux-design|ux-designer">
-  <time datetime="2025-07-25">25 Jul 2025</time>
-  <div><h3>When Empathy Backfires: The Secret Pain of Being a Designer Who Cares Too Much</h3><p>By someone who’s definitely not crying in Figma right now There’s a quiet moment, right before the chaos. A Slack ping. A vague request. A looming deadline....</p>
-  <div class="tags"><span class="tag">empathy</span><span class="tag">product-design</span><span class="tag">self-help</span><span class="tag">ux-design</span><span class="tag">ux-designer</span><span class="tag">2 min read</span></div></div>
-  <span class="arrow" aria-hidden="true">&nearr;</span>
-</a>
     </div>
   </div>
 </section>
 
 <section class="wrap" style="padding-bottom:24px">
   <div class="band reveal">
-    <div><h2>Want the full detail?</h2><p>The long-form studies are password protected. Get in touch and I will send you the password.</p></div>
-    <div class="btn-row"><a class="btn btn-primary" href="contact/">Get in touch</a><a class="btn btn-ghost" href="about/">About me</a></div>
+    <div><h2>Hiring a design leader?</h2><p>Write to me and I will reply with the password for the full case studies: the results, how they were measured, and what I would do differently.</p></div>
+    <div class="btn-row"><a class="btn btn-primary" href="contact/">Get in touch</a><a class="btn btn-ghost" href="assets/akta-paneri-resume.pdf" download>Download resume</a></div>
   </div>
 </section>
 

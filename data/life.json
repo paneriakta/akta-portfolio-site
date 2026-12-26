@@ -1,0 +1,6 @@
+{
+  "_readme": "Photos for the Life page. Put each file in assets/img/life/ and add an entry here: section is painting, riding, travel or film. Entries whose file is missing are skipped, so nothing half-finished shows on the site. Use photos about 1600 px wide, saved as JPEG.",
+  "photos": [
+    { "section": "travel", "file": "rome-colosseum-1600.jpg", "small": "rome-colosseum-960.jpg", "w": 1600, "h": 901, "alt": "Akta at the railing inside the Colosseum in Rome, looking across the arena", "caption": "Inside the Colosseum, Rome" }
+  ]
+}

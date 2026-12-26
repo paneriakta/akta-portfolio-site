@@ -7,20 +7,30 @@
 }
 
 :root {
+  --fg-rgb: 255, 255, 255;
   --bg: #08090a;
   --bg-raised: #0f1011;
   --bg-hover: #151618;
-  --line: rgba(255, 255, 255, .08);
-  --line-strong: rgba(255, 255, 255, .14);
+  --line: rgba(var(--fg-rgb), .08);
+  --line-strong: rgba(var(--fg-rgb), .14);
   --text: #f7f8f8;
   --text-2: #b4b8bf;
   --text-3: #8a8f98;
   --accent: #dc6a6a;
+  --accent-text: #dc6a6a;
   --accent-soft: rgba(220, 106, 106, .14);
   --ok: #4cb782;
   --warn: #f2c94c;
   --info: #5e9bdc;
   --todo: #f2c94c;
+  --nav-bg: rgba(8, 9, 10, .72);
+  --thumb-bg: #0b0c0d;
+  --box-2: #131416;
+  --tip-bg: #1a1b1d;
+  --btn-hover: #ffffff;
+  --backdrop: rgba(4, 5, 6, .66);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, .5);
+  --photo-filter: none;
   --radius: 10px;
   --radius-sm: 6px;
   --maxw: 1080px;
@@ -33,5 +43,36 @@
 
   --ease: cubic-bezier(.2, .6, .2, 1);
   --t: 160ms;
-  --highlight: inset 0 1px 0 rgba(255, 255, 255, .05);
+  --highlight: inset 0 1px 0 rgba(var(--fg-rgb), .05);
+  color-scheme: dark;
+}
+
+/* Light theme: warm paper, ink with a hint of the dark teal from the old site, the same dusty rose.
+   Set by the switch in the header (saved in localStorage) or, on first visit, by the system setting. */
+:root[data-theme="light"] {
+  --fg-rgb: 22, 32, 40;
+  --bg: #faf8f5;
+  --bg-raised: #ffffff;
+  --bg-hover: #f1eeea;
+  --line: rgba(var(--fg-rgb), .10);
+  --line-strong: rgba(var(--fg-rgb), .18);
+  --text: #16202a;
+  --text-2: #3f4a55;
+  --text-3: #5f6a75;
+  --accent: #c4504f;
+  --accent-text: #b2403f;
+  --accent-soft: rgba(196, 80, 79, .10);
+  --ok: #2f8a5c;
+  --warn: #9a6b00;
+  --info: #2f6fb0;
+  --todo: #9a6b00;
+  --nav-bg: rgba(250, 248, 245, .82);
+  --thumb-bg: #f4f1ec;
+  --box-2: #f4f1ec;
+  --tip-bg: #ffffff;
+  --btn-hover: #2f4858;
+  --backdrop: rgba(22, 32, 40, .35);
+  --shadow-lg: 0 8px 24px rgba(22, 32, 40, .12);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, .6);
+  color-scheme: light;
 }

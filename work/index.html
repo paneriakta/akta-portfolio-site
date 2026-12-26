@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uYXKWGbtbqWjiPtdLzzMMLE8Yq3XaCa8IGLayMQqMOY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-+xrEIn+Mxdp3CnV7wt3FvUV24QRzR+iXWuCpPmvrTkI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Work | Akta Paneri</title>
 <meta name="description" content="Four design leadership case studies by Akta Paneri. Each has a public short form and a password-protected full study.">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#08090a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Akta Paneri">
 <meta property="og:title" content="Work | Akta Paneri">
@@ -25,7 +26,7 @@
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/components.css">
 <link rel="stylesheet" href="../assets/css/case-study.css">
-<script>document.documentElement.classList.add('js');if(/[?&]draft=1/.test(location.search))document.documentElement.setAttribute('data-draft','');</script>
+<script>(function(d){d.classList.add('js');if(/[?&]draft=1/.test(location.search))d.setAttribute('data-draft','');var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);})(document.documentElement);</script>
 <script src="../assets/js/site.js" defer></script>
 <script src="../assets/js/unlock.js" defer></script>
 <script src="../assets/js/request.js" defer></script>
@@ -34,12 +35,14 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="wordmark" href="../" aria-label="Akta Paneri, home"><img class="logo" src="../assets/img/logoap.svg" alt="" width="40" height="24">Akta Paneri</a>
+    <a class="wordmark" href="../" aria-label="Akta Paneri, home"><img class="logo" src="../assets/img/logoap.svg" alt="" width="40" height="24"><span class="wordmark-text">Akta Paneri</span></a>
     <nav class="nav-links" aria-label="Main">
       <a href="../work/" aria-current="page">Work</a>
       <a href="../writing/">Writing</a>
       <a href="../about/">About</a>
-      <a class="btn btn-primary btn-sm" href="../contact/">Get in touch</a>
+      <a href="../life/">Life</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme" hidden><svg class="i-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg><svg class="i-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+      <a class="btn btn-primary btn-sm nav-cta" href="../contact/"><span class="cta-long">Get in touch</span><span class="cta-short">Contact</span></a>
     </nav>
   </div>
 </header>
