@@ -12,7 +12,7 @@
 .nav-links .btn:hover { background: var(--btn-hover); }
 .nav-toggle { display: none; }
 .theme-toggle { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-left: 4px; padding: 0; background: transparent; color: var(--text-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); cursor: pointer; transition: color var(--t) var(--ease), background var(--t) var(--ease); }
-.theme-toggle:hover { color: var(--text); background: var(--bg-hover); }
+.theme-toggle:hover { color: var(--text); background: var(--accent-soft); border-color: var(--accent); }
 .theme-toggle svg { width: 15px; height: 15px; }
 .theme-toggle .i-moon, [data-theme="light"] .theme-toggle .i-sun { display: none; }
 [data-theme="light"] .theme-toggle .i-moon { display: block; }
@@ -35,7 +35,7 @@
 .btn-primary { background: var(--text); color: var(--bg); }
 .btn-primary:hover { background: var(--btn-hover); }
 .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
-.btn-ghost:hover { background: var(--bg-hover); border-color: rgba(var(--fg-rgb), .22); }
+.btn-ghost:hover { background: var(--accent-soft); border-color: var(--accent); }
 .btn-sm { height: 32px; padding: 0 12px; font-size: .8125rem; }
 .btn svg { width: 14px; height: 14px; flex: none; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -220,7 +220,7 @@ html[data-draft] .draft-counter { display: block; }
 /* ---------- life page ---------- */
 .life-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .life-jump a { font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; color: var(--text-2); text-decoration: none; border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px; }
-.life-jump a:hover { color: var(--text); background: var(--bg-hover); }
+.life-jump a:hover { color: var(--text); background: var(--accent-soft); border-color: var(--accent); }
 .life { max-width: calc(var(--readw) + 120px + var(--gutter) * 2); }
 .life-sec { padding: 40px 0 48px; border-top: 1px solid var(--line); }
 .life-sec .eyebrow { color: var(--accent-text); }

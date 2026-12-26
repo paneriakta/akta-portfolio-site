@@ -28,7 +28,7 @@
   --thumb-bg: #0b0c0d;
   --box-2: #131416;
   --tip-bg: #1a1b1d;
-  --btn-hover: #ffffff;
+  --btn-hover: #1aa8a8;
   --backdrop: rgba(4, 5, 6, .66);
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, .5);
   --photo-filter: none;
@@ -48,13 +48,13 @@
   color-scheme: dark;
 }
 
-/* Light theme: warm paper, ink with a hint of dark teal, and the same teal accent as the dark theme.
+/* Light theme: white, neutral greys with a faint teal cast, ink with a hint of dark teal, and the same teal accent as the dark theme.
    Set by the switch in the header (saved in localStorage) or, on first visit, by the system setting. */
 :root[data-theme="light"] {
   --fg-rgb: 22, 32, 40;
-  --bg: #faf8f5;
-  --bg-raised: #ffffff;
-  --bg-hover: #f1eeea;
+  --bg: #ffffff;
+  --bg-raised: #f6f8f8;
+  --bg-hover: #edf2f2;
   --line: rgba(var(--fg-rgb), .10);
   --line-strong: rgba(var(--fg-rgb), .18);
   --text: #16202a;
@@ -68,13 +68,13 @@
   --warn: #9a6b00;
   --info: #2f6fb0;
   --todo: #9a6b00;
-  --nav-bg: rgba(250, 248, 245, .82);
-  --thumb-bg: #f4f1ec;
-  --box-2: #f4f1ec;
+  --nav-bg: rgba(255, 255, 255, .85);
+  --thumb-bg: #f1f5f5;
+  --box-2: #eef3f3;
   --tip-bg: #ffffff;
   --btn-hover: #034f4f;
   --backdrop: rgba(22, 32, 40, .35);
   --shadow-lg: 0 8px 24px rgba(22, 32, 40, .12);
-  --highlight: inset 0 1px 0 rgba(255, 255, 255, .6);
+  --highlight: none;
   color-scheme: light;
 }
