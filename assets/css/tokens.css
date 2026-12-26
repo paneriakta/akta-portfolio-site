@@ -16,9 +16,10 @@
   --text: #f7f8f8;
   --text-2: #b4b8bf;
   --text-3: #8a8f98;
-  --accent: #dc6a6a;
-  --accent-text: #dc6a6a;
-  --accent-soft: rgba(220, 106, 106, .14);
+  --accent-rgb: 6, 148, 148;
+  --accent: #069494;
+  --accent-text: #1aa8a8;
+  --accent-soft: rgba(var(--accent-rgb), .16);
   --ok: #4cb782;
   --warn: #f2c94c;
   --info: #5e9bdc;
@@ -47,7 +48,7 @@
   color-scheme: dark;
 }
 
-/* Light theme: warm paper, ink with a hint of the dark teal from the old site, the same dusty rose.
+/* Light theme: warm paper, ink with a hint of dark teal, and the same teal accent as the dark theme.
    Set by the switch in the header (saved in localStorage) or, on first visit, by the system setting. */
 :root[data-theme="light"] {
   --fg-rgb: 22, 32, 40;
@@ -59,9 +60,10 @@
   --text: #16202a;
   --text-2: #3f4a55;
   --text-3: #5f6a75;
-  --accent: #c4504f;
-  --accent-text: #b2403f;
-  --accent-soft: rgba(196, 80, 79, .10);
+  --accent-rgb: 6, 148, 148;
+  --accent: #069494;
+  --accent-text: #047a7a;
+  --accent-soft: rgba(var(--accent-rgb), .10);
   --ok: #2f8a5c;
   --warn: #9a6b00;
   --info: #2f6fb0;
@@ -70,7 +72,7 @@
   --thumb-bg: #f4f1ec;
   --box-2: #f4f1ec;
   --tip-bg: #ffffff;
-  --btn-hover: #2f4858;
+  --btn-hover: #034f4f;
   --backdrop: rgba(22, 32, 40, .35);
   --shadow-lg: 0 8px 24px rgba(22, 32, 40, .12);
   --highlight: inset 0 1px 0 rgba(255, 255, 255, .6);
